@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>💜 Quer Namorar Comigo? 💜</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    min-height:100vh;
+    background:linear-gradient(
+        135deg,
+        #2e004f,
+        #5b0f8a,
+        #7b2cbf,
+        #9d4edd
+    );
+    font-family:Arial, sans-serif;
+    overflow:hidden;
+    text-align:center;
+    color:white;
+}
+
+body::before{
+    content:"";
+    position:fixed;
+    width:100%;
+    height:100%;
+    background:
+    radial-gradient(circle,#ffffff55 2px,transparent 2px);
+    background-size:50px 50px;
+    animation:estrelas 15s linear infinite;
+    pointer-events:none;
+}
+
+@keyframes estrelas{
+    from{
+        transform:translateY(0);
+    }
+    to{
+        transform:translateY(-100px);
+    }
+}
+
+.container{
+    padding-top:30px;
+}
+
+h1{
+    font-size:3.5rem;
+    margin-bottom:20px;
+
+    text-shadow:
+    0 0 10px #fff,
+    0 0 20px #d291ff,
+    0 0 40px #c77dff,
+    0 0 80px #7b2cbf;
+}
+
+.sub{
+    font-size:1.3rem;
+    margin-bottom:25px;
+}
+
+.galeria{
+    display:flex;
+    justify-content:center;
+    gap:20px;
+    flex-wrap:wrap;
+    margin-bottom:30px;
+}
+
+.galeria img{
+    width:230px;
+    height:230px;
+    object-fit:cover;
+    border-radius:25px;
+    border:5px solid white;
+    box-shadow:0 0 25px rgba(255,255,255,0.5);
+    transition:0.3s;
+}
+
+.galeria img:hover{
+    transform:scale(1.05);
+}
+
+.botoes{
+    position:relative;
+    height:200px;
+}
+
+button{
+    padding:15px 35px;
+    font-size:22px;
+    border:none;
+    border-radius:15px;
+    cursor:pointer;
+}
+
+#sim{
+    background:#d291ff;
+    color:white;
+    animation:pulsar 1.5s infinite;
+}
+
+@keyframes pulsar{
+    0%{transform:scale(1);}
+    50%{transform:scale(1.1);}
+    100%{transform:scale(1);}
+}
+
+#nao{
+    background:#4b0082;
+    color:white;
+    position:absolute;
+    margin-left:20px;
+}
+
+#mensagem{
+    display:none;
+    margin-top:30px;
+    font-size:2rem;
+    padding:20px;
+}
+
+#mensagem p{
+    margin-top:15px;
+    font-size:1.2rem;
+}
+
+.coracao{
+    position:fixed;
+    font-size:35px;
+    animation:subir 4s linear forwards;
+}
+
+@keyframes subir{
+    from{
+        transform:translateY(0);
+        opacity:1;
+    }
+    to{
+        transform:translateY(-900px);
+        opacity:0;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<audio autoplay loop>
+    <source src="musica.mp3" type="audio/mpeg">
+</audio>
+
+<div class="container">
+
+<h1>💜 Quer Namorar Comigo? 💜</h1>
+
+<div class="sub">
+Você deixa meus dias mais felizes e especiais. ✨
+</div>
+
+<div class="galeria">
+    <img src="foto1.jpg" alt="Foto 1">
+    <img src="foto2.jpg" alt="Foto 2">
+    <img src="foto3.jpg" alt="Foto 3">
+</div>
+
+<div class="botoes">
+    <button id="sim">💜 Sim 💜</button>
+    <button id="nao">😢 Não</button>
+</div>
+
+<div id="mensagem">
+    💍💜 Parabéns! Agora você está oficialmente namorando comigo! 💜💍
+
+    <p>
+        Prometo te amar, te respeitar, cuidar de você e criar
+        muitos momentos especiais ao seu lado. 🌹✨
+    </p>
+
+    <p>
+        Eu escolho você hoje e todos os dias. ❤️
+    </p>
+</div>
+
+</div>
+
+<script>
+const nao = document.getElementById("nao");
+
+nao.addEventListener("mouseover", () => {
+
+    const largura = window.innerWidth - 150;
+    const altura = window.innerHeight - 100;
+
+    const x = Math.random() * largura;
+    const y = Math.random() * altura;
+
+    nao.style.left = x + "px";
+    nao.style.top = y + "px";
+});
+
+document.getElementById("sim").addEventListener("click", () => {
+
+    document.getElementById("mensagem").style.display = "block";
+
+    for(let i = 0; i < 150; i++){
+
+        setTimeout(() => {
+            criarCoracao();
+        }, i * 60);
+
+    }
+});
+
+function criarCoracao(){
+
+    const emojis = [
+        "💜",
+        "❤️",
+        "💕",
+        "💖",
+        "💘",
+        "🌹",
+        "✨"
+    ];
+
+    const elemento = document.createElement("div");
+
+    elemento.classList.add("coracao");
+
+    elemento.innerHTML =
+    emojis[Math.floor(Math.random() * emojis.length)];
+
+    elemento.style.left =
+    Math.random() * window.innerWidth + "px";
+
+    elemento.style.top =
+    window.innerHeight + "px";
+
+    document.body.appendChild(elemento);
+
+    setTimeout(() => {
+        elemento.remove();
+    }, 4000);
+}
+</script>
+
+</body>
+</html>
